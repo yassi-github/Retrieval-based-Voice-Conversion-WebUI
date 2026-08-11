@@ -1,0 +1,15 @@
+services:
+  rvc:
+    build:
+      context: .
+    image: localhost/rvc-webui:latest
+    runtime: nvidia
+    ports:
+      - "7865:7865"
+    tty: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u,sys; sys.exit(0) if u.urlopen('http://localhost:7865/',timeout=3).status==200 else sys.exit(1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 10s

@@ -1,0 +1,8 @@
+.venv/
+.model-downloads/
+.cache/
+/assets/
+__pycache__/
+.trainData/
+TEMP/
+logs/

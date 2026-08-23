@@ -1,0 +1,221 @@
+[project]
+name = "retrieval-based-voice-conversion-webui"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "yassi-github", email = "56156402+yassi-github@users.noreply.github.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Packaging support. Gradio 3.14 still imports pkg_resources, so
+    # Setuptools must remain on the last generation that provides it.
+    "setuptools==80.10.2",
+    "wheel==0.48.0",
+    "packaging==26.3",
+    # PyTorch (see [tool.uv.sources] / [[tool.uv.index]] below)
+    "torch==2.7.1",
+    "torchaudio==2.7.1+cu118",
+    # Direct project dependencies
+    "av==15.1.0",
+    "einops==0.8.2",
+    "faiss-cpu==1.15.0",
+    "ffmpeg-python==0.2.0",
+    "freesimplegui==5.1.1",
+    "librosa==0.10.2.post1",
+    "local-attention==1.11.2",
+    "matplotlib==3.11.1",
+    "networkx==3.6.1",
+    "numpy==1.26.4",
+    # Five-model MSST inference backend
+    "pymss==2.0.14",
+    "pymss-core==0.1.4",
+    # ONNX Runtime GPU (CUDA 11 / cuDNN 8 generation). The nvidia-* CUDA
+    # DLL packages are NOT auto-installed by onnxruntime-gpu, so they must
+    # be listed explicitly here too.
+    "onnxruntime-gpu==1.18.1",
+    "nvidia-cudnn-cu11==8.9.5.30",
+    "nvidia-cublas-cu11==11.11.3.6",
+    "nvidia-cuda-runtime-cu11==11.8.89",
+    "nvidia-cuda-nvrtc-cu11==11.8.89",
+    "nvidia-cufft-cu11==10.9.0.58",
+    "opencv-python-headless==4.11.0.86",
+    "praat-parselmouth==0.4.7",
+    "pyyaml==6.0.3",
+    "scikit-learn==1.9.0",
+    "scipy==1.17.1",
+    "sounddevice==0.5.6",
+    "soundfile==0.14.0",
+    "tensorboard==2.21.0",
+    "torchfcpe==0.0.4",
+    "tqdm==4.70.0",
+    "transformers==4.49.0",
+    # Gradio 3.14 UI. Its own transitive dependencies are pinned via
+    # constraint-dependencies below (see comment there).
+    "gradio==3.14.0",
+    "absl-py==2.5.0",
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.3",
+    "aiosignal==1.4.0",
+    "altair==4.2.2",
+    "anyio==3.7.1",
+    "attrs==26.1.0",
+    "audioread==3.1.0",
+    "certifi==2026.7.22",
+    "cffi==2.1.1",
+    "charset-normalizer==3.5.1",
+    "click==8.4.2",
+    "coloredlogs==15.0.1",
+    "contourpy==1.3.3",
+    "cycler==0.12.1",
+    "decorator==5.3.1",
+    "entrypoints==0.4",
+    "fastapi==0.99.1",
+    "ffmpy==1.0.0",
+    "filelock==3.32.3",
+    "flatbuffers==25.12.19",
+    "fonttools==4.63.0",
+    "frozenlist==1.8.0",
+    "fsspec==2026.7.0",
+    "future==1.0.0",
+    "grpcio==1.83.0",
+    "h11==0.14.0",
+    "hf-xet==1.6.0",
+    "httpcore==0.16.3",
+    "httpx==0.23.3",
+    "huggingface-hub==0.36.2",
+    "humanfriendly==10.0",
+    "hyper-connections==0.4.11",
+    "idna==3.19",
+    "jinja2==3.1.6",
+    "joblib==1.5.3",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "kiwisolver==1.5.0",
+    "lazy-loader==0.5",
+    "linkify-it-py==2.1.0",
+    "llvmlite==0.49.0",
+    "markdown==3.10.3",
+    "markdown-it-py==2.2.0",
+    "markupsafe==3.0.3",
+    "mdit-py-plugins==0.3.5",
+    "mdurl==0.1.2",
+    "mpmath==1.3.0",
+    "msgpack==1.2.1",
+    "multidict==6.7.1",
+    "narwhals==2.25.0",
+    "numba==0.67.0",
+    "nvidia-cublas-cu12==12.6.4.1",
+    "nvidia-cuda-cupti-cu11==11.8.87",
+    "nvidia-cuda-cupti-cu12==12.6.80",
+    "nvidia-cuda-nvrtc-cu12==12.6.77",
+    "nvidia-cuda-runtime-cu12==12.6.77",
+    "nvidia-cudnn-cu12==9.5.1.17",
+    "nvidia-cufft-cu12==11.3.0.4",
+    "nvidia-cufile-cu12==1.11.1.6",
+    "nvidia-curand-cu11==10.3.0.86",
+    "nvidia-curand-cu12==10.3.7.77",
+    "nvidia-cusolver-cu11==11.4.1.48",
+    "nvidia-cusolver-cu12==11.7.1.2",
+    "nvidia-cusparse-cu11==11.7.5.86",
+    "nvidia-cusparse-cu12==12.5.4.2",
+    "nvidia-cusparselt-cu12==0.6.3",
+    "nvidia-nccl-cu11==2.21.5",
+    "nvidia-nccl-cu12==2.26.2",
+    "nvidia-nvjitlink-cu12==12.6.85",
+    "nvidia-nvtx-cu11==11.8.86",
+    "nvidia-nvtx-cu12==12.6.77",
+    "orjson==3.12.0",
+    "pandas==3.0.5",
+    "pillow==12.3.0",
+    "platformdirs==4.11.3",
+    "pooch==1.9.0",
+    "propcache==0.5.2",
+    "protobuf==7.36.0",
+    "pycparser==3.0",
+    "pycryptodome==3.23.0",
+    "pydantic==1.10.26",
+    "pydub==0.25.1",
+    "pyparsing==3.0.9",
+    "python-dateutil==2.9.0.post0",
+    "python-multipart==0.0.32",
+    "referencing==0.37.0",
+    "regex==2026.7.19",
+    "requests==2.34.2",
+    "rfc3986==1.5.0",
+    "rpds-py==2026.6.3",
+    "safetensors==0.8.0",
+    "six==1.17.0",
+    "sniffio==1.3.1",
+    "soxr==1.1.0",
+    "starlette==0.27.0",
+    "sympy==1.14.0",
+    "tensorboard-data-server==0.7.2",
+    "threadpoolctl==3.6.0",
+    "tokenizers==0.21.4",
+    "toolz==1.1.0",
+    "torch-einops-utils==0.1.20",
+    "triton==3.3.1",
+    "typing-extensions==4.16.0",
+    "uc-micro-py==2.0.0",
+    "urllib3==2.7.0",
+    "uvicorn==0.22.0",
+    "websockets==10.4",
+    "werkzeug==3.1.8",
+    "yarl==1.24.5",
+]
+
+[tool.uv]
+# These are NOT things the project imports directly — they only exist to
+# stop uv's resolver from upgrading Gradio 3.14's own dependencies to
+# newer versions that break its component/event/generator/request/launch
+# behavior. If Gradio is ever upgraded, these constraints should be
+# revisited/removed together.
+constraint-dependencies = [
+    "altair>=4.2.0,<5",
+    "anyio>=3.6.2,<4",
+    "fastapi>=0.88.0,<0.100",
+    "httpx>=0.23.0,<0.24",
+    "markdown-it-py>=2.2.0,<3",
+    "mdit-py-plugins>=0.3.3,<0.4",
+    "pydantic>=1.10.13,<2",
+    "pyparsing>=3.0.9,<3.1",
+    "starlette>=0.22.0,<0.28",
+    "uvicorn>=0.20.0,<0.23",
+    "websockets>=10.4,<11",
+]
+
+override-dependencies = [
+    # torch==2.7.1+cu118 自体がメタデータ上でより新しいcuDNN9系
+    # (nvidia-cudnn-cu11==9.1.0.70 など) を要求してくるが、
+    # onnxruntime-gpu 1.18.x はcuDNN8世代のprovider向けにビルドされて
+    # いるため、こちらの世代のバージョンで強制的に揃える。
+    # これは以前の2段階pipインストールが暗黙にやっていたことを
+    # 明示化したもの。
+    "nvidia-cudnn-cu11==8.9.5.30",
+    "nvidia-cublas-cu11==11.11.3.6",
+    "nvidia-cuda-runtime-cu11==11.8.89",
+    "nvidia-cuda-nvrtc-cu11==11.8.89",
+    "nvidia-cufft-cu11==10.9.0.58",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu118" }
+torchaudio = { index = "pytorch-cu118" }
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true
+
+[[tool.uv.index]]
+name = "pku-pypi"
+url = "https://pypi.org/simple"
+default = true
+
+[project.scripts]
+retrieval-based-voice-conversion-webui = "retrieval_based_voice_conversion_webui:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
